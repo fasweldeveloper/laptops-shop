@@ -1,13 +1,29 @@
-function LaptopCard({ name, price, image }) {
+
+
+import { Link } from "react-router-dom";
+
+function LaptopCard({ name, price, image, brand }) {
   return (
     <div className="laptop-card">
+
       <img src={image} alt={name} />
 
-      <h3>{name}</h3>
+      <div className="product-info">
 
-      <p>{price}</p>
+        <small>{brand}</small>
 
-      <button>View Details</button>
+        <h3>{name}</h3>
+
+        <div className="rating">★★★★★</div>
+
+        <h2>{price}</h2>
+
+        <Link to="/product-details" className="product-button">
+          View Details
+        </Link>
+
+      </div>
+
     </div>
   );
 }
